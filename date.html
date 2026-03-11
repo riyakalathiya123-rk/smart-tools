@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📅 Date Difference Calculator – Daily Useful Tools</title>
+
+<style>
+/* Animated Gradient Background */
+body{
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(-45deg,#020617,#0f172a,#020617,#1e293b);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: white;
+    padding: 50px 20px;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Heading */
+h1{
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+/* Input & Button */
+input, button{
+    padding: 12px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+}
+
+input:focus{
+    outline:none;
+    box-shadow: 0 0 10px #60a5fa;
+    transition:0.3s;
+}
+
+button{
+    background: #334155;
+    color: white;
+    cursor: pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1e293b;
+    transform: scale(1.1) rotate(-2deg);
+}
+
+/* Result */
+#result{
+    margin-top: 20px;
+    font-size: 22px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    margin-top:50px;
+    padding:10px;
+    font-size:14px;
+    opacity:0.7;
+    text-shadow:0 0 5px #60a5fa;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📅 Date Difference Calculator</h1>
+<p>Select two dates to calculate the difference in days.</p>
+
+<input type="date" id="d1">
+<input type="date" id="d2">
+<br>
+<button onclick="calc()">Calculate</button>
+
+<h2 id="result"></h2>
+
+<footer>
+© 2026 Made by Riya Kalathiya
+</footer>
+
+<script>
+function calc(){
+    let d1 = new Date(document.getElementById("d1").value);
+    let d2 = new Date(document.getElementById("d2").value);
+
+    if(isNaN(d1) || isNaN(d2)){
+        document.getElementById("result").innerText = "Please select both dates!";
+        return;
+    }
+
+    let diff = Math.abs((d2 - d1)/(1000*60*60*24));
+    let resultEl = document.getElementById("result");
+
+    resultEl.style.opacity = 0;
+    resultEl.style.transform = "translateY(-20px)";
+    setTimeout(()=>{
+        resultEl.style.transition="0.5s";
+        resultEl.innerText = "Difference: " + diff + " days";
+        resultEl.style.opacity = 1;
+        resultEl.style.transform = "translateY(0)";
+    },50);
+}
+</script>
+
+</body>
+</html>
